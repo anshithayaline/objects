@@ -7,9 +7,26 @@
     <title>Bootstrap demo</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+
+       <style>
+        body{
+            background-color: #F0F0F2;
+        }
+        pre{ font-size: 13px; color: #333; }
+       </style>
+
 </head>
 
 <body>
+
+
+    <div class="container mt-4">
+        <div class="card shadow-sm p-3" style="max-width:400px; border:2px solid black; border-radius:10px;">
+    
+           
+    
+
+
     <div class="container">
         <p id="output1"></p>
         <p id="output2"></p>
@@ -17,7 +34,16 @@
         <p id="output4"></p>
         <p id="output5"></p>
     </div>
-   
+      <div class="card shadow-sm" style="max-width:400px;">
+        <div>
+            <h6 style="color: brown;">JavaScript object used</h6>
+       
+        <pre id="codeDisplay"
+        class="bg-light p-3 rouned border mb-0"></pre>
+      </div>
+        </div>
+      </div>
+    </div>
     <script>
         var mycontact = {
             name: "Anshitha",
@@ -39,11 +65,25 @@
         document.getElementById("output5").innerHTML = "<b>city:</b><br>"+mycontact.city;
      
 
-        var codeEl = document.getElementById("codedisplay");
-        codeEl.textContent = 
+        
 
-        'var mycontact = { \n'+ 
-        ' name: "'+ mycontact.name + '",\n' + }
+
+       
+    
+
+   
+          // Show the object in code box
+                var codeEl = document.getElementById("codeDisplay");
+                codeEl.textContent =
+                'var mycontact = {\n' +
+                '  name:   "' + mycontact.name + '",\n' +
+                 '  phone:  "' + mycontact.phone + '",\n' +
+                 '  school: "' + mycontact["school"] + '",\n' +
+                 '  city:   "' + mycontact["city"] + '"\n' +
+      '};';
+
+     
+
      
        
            
